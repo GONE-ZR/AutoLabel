@@ -1,0 +1,32 @@
+# AutoLabel 运行依赖：全部锁到精确版本（P0-1）。
+#
+# 为什么必须是 ==：这是打包成 exe 交付到用户机器的项目。对 Web 服务，依赖升级崩了
+# 重启改一下就行；对 exe，`>=` 意味着「同一份源码，今天打包和三个月后打包行为可能
+# 完全不同」，且出问题时无法知道用户机器上的 exe 到底用了哪个版本。
+#   - ultralytics 8.x → 9.x 会改 model.predict() 的签名与返回结构（inference.py 依赖 res.boxes / res.masks）
+#   - numpy 2.x 与旧版 opencv / torch 的 ABI 不兼容，典型表现是 import 就崩
+#   - Pillow 11 移除了部分 Image API
+#
+# 升级流程：改这里的版本 → 重新生成 requirements.lock（pip freeze）→ 打包 → 跑一遍
+# 「建项目→导入→标注→导出→重新导入」闭环，确认后再发版。
+# 完整可复现环境见 requirements.lock（pip freeze 全量快照，打包以它为准）。
+
+flask==3.1.3
+waitress==3.0.2
+ultralytics==8.4.53
+opencv-python==4.13.0.92
+pillow==11.3.0
+numpy==2.4.4
+requests==2.34.0
+lxml==6.1.1
+pyotp==2.10.0
+qrcode==8.2
+
+# 五项增强 · 交互式分割（可选；包约 2MB，权重 sam2_hiera_tiny.pt 约 149MB 另下载）
+# 装不上时 segmentation.py 会自动降级到 mobile_sam / FastSAM，入口不会消失
+# 注：sam2 锁在 1.1.x —— segmentation.py 依赖 1.x 的 SAM2ImagePredictor.set_image
+# 签名与 mask 输出格式，跨大版本升级需同步改代码。
+sam2>=1.1.0,<1.2
+
+# torch / torchvision 由 ultralytics 拉取；CUDA 版本见 requirements-cuda.txt。
+# CPU 机器上 ultralytics 会自动装 CPU 版，无需在此显式指定。

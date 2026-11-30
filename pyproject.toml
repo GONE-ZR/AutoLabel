@@ -1,0 +1,22 @@
+# ruff 配置：固化审核建议的检查策略——只把「错误级」问题当门禁，
+# 风格类（UP031 printf、UP020 open 别名、UP009 utf8 声明等 376 条历史风格项）
+# 是本仓库既有约定，不作为合并阻断。清残留/加此配置 ≠ 批量改写 376 处调用点。
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["data", "weights", "evidence", "logs", "tools", "_backup_*"]
+
+[tool.ruff.lint]
+# 门禁只看真错误：E9（语法/缩进）+ F（pyflakes：未定义名 F821、未用导入 F401、重定义 F811、
+# 未用局部 F841、空 f-string F541）。E402（蓝图延迟导入）/E702/E741 是既有风格，不入选。
+select = ["E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# tools/ 是开发辅助脚本，允许更宽松
+"tools/*" = ["F841"]
+"scripts/*" = ["F841"]
+
+[tool.pytest.ini_options]
+# 只收集 tests/：scripts/ 下是手工运维脚本，import 即执行。
+testpaths = ["tests"]
+python_files = ["test_*.py"]

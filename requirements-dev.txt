@@ -1,0 +1,4 @@
+# 仅开发 / 测试使用，不参与 AutoLabel 运行
+# 安装：python -m pip install -r requirements-core.txt -r requirements-dev.txt
+pytest>=8.0
+ruff>=0.6

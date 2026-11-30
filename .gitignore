@@ -1,0 +1,111 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 运行数据与日志（含敏感配置、用户数据）
+data/
+logs/
+
+# 模型权重与大二进制（体积大、可重新下载；不进版本库）
+weights/
+mobileclip_blt.ts
+cloudflared.exe
+
+# 测试/验收证据与临时产物
+evidence/
+*.zip
+*.tmp
+*.log
+
+# 审计探针的输出（日志、截图、fixture 图片）：可由脚本重新生成，不进版本库
+tools/_audit2/out/
+tools/_audit2/imgs/
+tools/_tagaudit/out/
+
+# 探针脚本误建的目录（历史上验证路径穿越时留下）
+/evil/
+/relative/
+
+# 测试与静态检查缓存
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 手工历史备份
+_backup_*/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# PyInstaller 构建产物（构建产物不进版本库，见指令包 v1.5 6.6-3）
+build/
+dist/
+*.spec.bak
+
+# Inno Setup 安装包产物（体积 2.4 GB 级，绝不进版本库）
+installer/output/
+
+# 快捷方式修复工具 make_lnk 的编译产物（.py/.iss/.vbs 源码入库，exe 不入库）
+make_lnk.exe
+
+# 由 GitHub 加速助手 · 项目发布生成（仅作用于发布副本）
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# 日志、缓存与临时文件
+*.log
+*.tmp
+*.bak
+*.swp
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+target/
+coverage/
+htmlcov/
+
+# 密钥与私有数据（无论什么项目都别提交）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+credentials.json
+secrets.*
+*.sqlite
+*.sqlite3
+*.db
+*.kdbx
+
+# Python
+.venv/
+venv/
+*.egg-info/
+.tox/
+.git/

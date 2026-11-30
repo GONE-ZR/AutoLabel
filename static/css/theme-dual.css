@@ -1,0 +1,191 @@
+/* ============================================================================
+   AutoLabel 双主题皮肤 · ink（水墨） / manga（漫画）
+   ----------------------------------------------------------------------------
+   设计原则：只覆盖 CSS 自定义属性，不新增/修改任何选择器规则，
+   因此不改动任何功能逻辑；app.css 里原有的 [data-theme="light"|"dark"]
+   两套令牌不再被 data-theme 引用（等价停用），保留作为回滚依据。
+
+   加载顺序：必须位于 app.css 之后（同优先级后者生效）。
+   ============================================================================ */
+
+/* ------------------------------- 水墨 ------------------------------- */
+[data-theme="ink"] {
+  /* 基础三色 */
+  --ink: #171614;
+  --paper: #F5F1E8;
+  --vermilion: #C8372D;
+
+  /* 描边阴影：水墨走柔和投影，不用硬阴影 */
+  --hard-1: 0 1px 2px rgba(23, 22, 20, .08);
+  --hard-2: 0 4px 14px -4px rgba(23, 22, 20, .20);
+  --hard-3: 0 16px 40px -12px rgba(23, 22, 20, .26);
+
+  /* 表面 */
+  --bg: #F5F1E8;
+  --bg-2: #EFEADC;
+  --surface: #FCFAF3;
+  --surface-2: #F7F2E5;
+  --surface-3: #EFE9DB;
+  --hover: rgba(23, 22, 20, .05);
+  --active: rgba(23, 22, 20, .10);
+
+  /* 描边：细墨线 */
+  --border: rgba(23, 22, 20, .22);
+  --border-2: rgba(23, 22, 20, .42);
+
+  /* 文字（--text-3 已提到 4.6:1，满足 AA） */
+  --text: #211F1C;
+  --text-2: #53504A;
+  --text-3: #766F62;
+
+  /* 主色：朱砂，唯一强调色 */
+  --primary: #C8372D;
+  --primary-h: #B02E24;
+  --primary-fg: #FCFAF3;
+  --primary-soft: rgba(200, 55, 45, .10);
+  --accent: #3A3733;
+
+  --success: #1F6F4A;
+  --success-soft: rgba(31, 111, 74, .12);
+  --warn: #8A5A00;
+  --warn-soft: rgba(138, 90, 0, .12);
+  --danger: #B3261E;
+  --danger-soft: rgba(179, 38, 30, .10);
+  --purple: #5B3F95;
+  --info: #26437A;
+
+  /* 网点已按要求移除：--dot 设为 transparent，app.css 里所有 radial-gradient 网点随之失效 */
+  --dot: transparent;
+  --glow: 0 0 0 2px #C8372D;
+
+  --font-title: "Songti SC", "STZhongsong", "SimSun", "Noto Serif SC", serif;
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --shadow-1: 0 1px 2px rgba(23, 22, 20, .07);
+  --shadow-2: 0 4px 12px -2px rgba(23, 22, 20, .13);
+  --shadow-3: 0 16px 40px -8px rgba(23, 22, 20, .18);
+}
+
+/* ------------------------------- 漫画 ------------------------------- */
+[data-theme="manga"] {
+  --ink: #0A0A0A;
+  --paper: #FFFFFF;
+  --vermilion: #E63329;
+
+  /* 漫画：一律硬阴影 */
+  --hard-1: 3px 3px 0 #0A0A0A;
+  --hard-2: 5px 5px 0 #0A0A0A;
+  --hard-3: 8px 8px 0 #0A0A0A;
+
+  --bg: #FFFFFF;
+  --bg-2: #F6F6F6;
+  --surface: #FFFFFF;
+  --surface-2: #FAFAFA;
+  --surface-3: #F0F0F0;
+  --hover: rgba(10, 10, 10, .05);
+  --active: rgba(10, 10, 10, .10);
+
+  /* 描边：纯黑，宽度由各组件自身的 border-width 决定 */
+  --border: #0A0A0A;
+  --border-2: #0A0A0A;
+
+  --text: #0A0A0A;
+  --text-2: #4B4B4B;
+  --text-3: #6E6E6E;
+
+  /* 主色：漫画黄 + 黑字；热血红作强调 */
+  --primary: #FFD400;
+  --primary-h: #FFE14D;
+  --primary-fg: #0A0A0A;
+  --primary-soft: rgba(255, 212, 0, .35);
+  --accent: #E63329;
+
+  --success: #0F7A4A;
+  --success-soft: rgba(15, 122, 74, .14);
+  --warn: #8A5A00;
+  --warn-soft: rgba(138, 90, 0, .14);
+  --danger: #D02A1E;
+  --danger-soft: rgba(208, 42, 30, .12);
+  --purple: #5B3F95;
+  --info: #00A6C8;
+
+  /* 网点已按要求移除（漫画主题同样不要网点） */
+  --dot: transparent;
+  --glow: 0 0 0 2px #0A0A0A;
+
+  --font-title: "Yu Gothic", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+
+  --shadow-1: 3px 3px 0 #0A0A0A;
+  --shadow-2: 5px 5px 0 #0A0A0A;
+  --shadow-3: 8px 8px 0 #0A0A0A;
+}
+
+/* ============================================================================
+   组件级微调：只做「令牌覆盖不到」的少量补充，均为新增规则，不改动既有规则
+   ============================================================================ */
+
+/* 画布区：去掉网点与横格纹，留纯净底色（app.css 里 .canvas-wrap 的两层 background-image 一并清掉） */
+[data-theme="ink"] .canvas-wrap,
+[data-theme="manga"] .canvas-wrap {
+  background-image: none;
+  background-color: var(--bg-2);
+}
+
+/* 水墨：标题统一走宋体，正文保持无衬线 */
+[data-theme="ink"] h1,
+[data-theme="ink"] h2,
+[data-theme="ink"] h3,
+[data-theme="ink"] .panel-title,
+[data-theme="ink"] .modal-title {
+  font-family: var(--font-title);
+  letter-spacing: .02em;
+}
+
+/* 漫画：主按钮保持粗黑描边 + 硬阴影，悬停抬起 */
+[data-theme="manga"] .btn.primary,
+[data-theme="manga"] .btn.acc {
+  border: 2.5px solid #0A0A0A;
+  box-shadow: 4px 4px 0 #0A0A0A;
+  font-weight: 800;
+  transition: transform .12s cubic-bezier(.22, 1, .36, 1), box-shadow .12s cubic-bezier(.22, 1, .36, 1);
+}
+[data-theme="manga"] .btn.primary:hover,
+[data-theme="manga"] .btn.acc:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0 #0A0A0A;
+}
+[data-theme="manga"] .btn.primary:active,
+[data-theme="manga"] .btn.acc:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 #0A0A0A;
+}
+
+/* 漫画：输入类控件统一直角粗边 */
+[data-theme="manga"] input[type="text"],
+[data-theme="manga"] input[type="number"],
+[data-theme="manga"] input[type="search"],
+[data-theme="manga"] select,
+[data-theme="manga"] textarea {
+  border-radius: 0;
+  border-width: 2px;
+  font-weight: 600;
+}
+
+/* 漫画：焦点环改成黑色实心环，避免黄底上看不见 */
+[data-theme="manga"] :focus-visible {
+  outline: 2px solid #0A0A0A;
+  outline-offset: 2px;
+}
+
+/* 水墨：焦点环用朱砂 */
+[data-theme="ink"] :focus-visible {
+  outline: 2px solid #C8372D;
+  outline-offset: 2px;
+}

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>离线 · AutoLabel</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="overlay">
+  <div class="auth-box" style="text-align:center">
+    <h1>当前离线</h1>
+    <p class="desc">离线期间无法访问服务，但已保存的标注数据都在本机，恢复网络后可继续。</p>
+    <!-- 纯链接不用任何脚本：本页在离线时由 SW 回退渲染，script-src 'self' 的 CSP 会拦掉
+         一切内联/外部脚本，onclick 按钮此前点了没反应（审计 #5）。导航不受 CSP 限制。 -->
+    <a class="btn primary" style="width:100%;display:block;text-align:center;text-decoration:none" href="/">重试连接</a>
+  </div>
+</div>
+</body>
+</html>
